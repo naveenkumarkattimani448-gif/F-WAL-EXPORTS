@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F-WAL EXPORTS | Fresh Green Chilli Export by Air</title>
+  <style>
+    :root {
+      --primary: #0f3d2e;
+      --accent: #e09f3e;
+      --whatsapp: #25d366;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #52606d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    nav {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; }
+    .nav-links { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.92rem; }
+    .btn-wa-small {
+      background: var(--whatsapp);
+      color: #fff !important;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f3d2e 0%, #1d6b4f 100%);
+      color: #fff;
+      padding: 4rem 5%;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+    .hero p { max-width: 680px; margin: 0 auto 1.6rem; color: #e2f1eb; font-size: 1.05rem; }
+    .hero-btns { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 0.78rem 1.35rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.96rem;
+    }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-wa-alt { background: #128c7e; color: #fff; }
+    .btn-email { background: var(--accent); color: #0f2942; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+
+    .trust-strip {
+      background: #fff;
+      padding: 1.1rem 5%;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #d9e2ec;
+      font-size: 0.92rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .badge { background: #eef6f2; padding: 0.4rem 0.9rem; border-radius: 20px; border: 1px solid #b7dfd0; }
+
+    .section { padding: 3.2rem 5%; max-width: 1100px; margin: 0 auto; }
+    .section h2 { text-align: center; font-size: 1.75rem; color: var(--primary); margin-bottom: 1.8rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #dce8e2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: 600;
+      text-align: center;
+      padding: 0.75rem;
+    }
+    .card-body { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { color: var(--primary); margin-bottom: 0.45rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 0.85rem; }
+    .spec { font-size: 0.84rem; background: #f8fafc; padding: 0.55rem; border-radius: 6px; margin-bottom: 1rem; border: 1px solid #e2e8f0; }
+
+    .contact-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2.3rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+    .contact-actions { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+
+    footer {
+      background: var(--primary);
+      color: #d9e2ec;
+      text-align: center;
+      padding: 1.5rem 5%;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+    }
+    .owner-trigger {
+      margin-top: 0.8rem;
+      background: transparent;
+      border: 1px solid #627d98;
+      color: #cbd5e1;
+      padding: 0.35rem 0.85rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .owner-trigger:hover { color: #fff; border-color: #fff; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 999;
+      overflow-y: auto;
+      padding: 2rem 1rem;
+    }
+    .modal-content {
+      background: #fff;
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.4rem; }
+    .form-group { margin-bottom: 0.9rem; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.25rem; }
+    .form-group input {
+      width: 100%;
+      padding: 0.62rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .owner-product-item {
+      background: #f8fafc;
+      padding: 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo" id="ui-company-name">F-WAL EXPORTS</div>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+      <a id="nav-wa1" href="#" target="_blank" class="btn-wa-small">WhatsApp 1</a>
+      <a id="nav-wa2" href="#" target="_blank" class="btn-wa-small" style="background:#128c7e;">WhatsApp 2</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1 id="ui-tagline">Fresh Green Chilli Export by Air</h1>
+    <p id="ui-subtitle">Direct air-cargo export inquiries from Karnataka, India. Export-grade sorting, mesh/cold-room handling, and fast WhatsApp/Email response.</p>
+    <div class="hero-btns">
+      <a id="hero-wa1" href="#" target="_blank" class="btn btn-wa">WhatsApp (+91 7019303908)</a>
+      <a id="hero-wa2" href="#" target="_blank" class="btn btn-wa-alt">Alt WhatsApp (+91 8197492822)</a>
+      <a id="hero-email" href="#" class="btn btn-email">Direct Email</a>
+    </div>
+  </header>
+
+  <div class="trust-strip" id="ui-trust-strip"></div>
+
+  <section class="section" id="products">
+    <h2>Export Offerings</h2>
+    <div class="grid" id="ui-products-grid"></div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="contact-box">
+      <h2>Direct Export Desk</h2>
+      <p style="color: var(--muted); max-width: 580px; margin: 0.5rem auto 0;">
+        Tap either WhatsApp number for immediate chat or click Email to send your RFQ with destination airport, quantity, and packaging specs.
+      </p>
+      <div class="contact-actions">
+        <a id="contact-wa1" href="#" target="_blank" class="btn btn-wa">WA 1: <span id="ui-wa1-display"></span></a>
+        <a id="contact-wa2" href="#" target="_blank" class="btn btn-wa-alt">WA 2: <span id="ui-wa2-display"></span></a>
+        <a id="contact-email" href="#" class="btn btn-email"><span id="ui-email-display"></span></a>
+      </div>
+      <p style="margin-top: 1.4rem; font-size: 0.9rem; color: var(--muted);" id="ui-address"></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> <span id="footer-company">F-WAL EXPORTS</span>. Proprietor: <span id="footer-prop">Nagaraj Hanamant Kovalli</span>.</p>
+    <button class="owner-trigger" onclick="openOwnerLogin()">Owner Login</button>
+  </footer>
+
+  <!-- OWNER INTERFACE -->
+  <div class="modal" id="ownerModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Owner Dashboard (F-WAL EXPORTS)</h2>
+        <button class="btn btn-danger" onclick="closeOwnerModal()">Close</button>
+      </div>
+
+      <div class="form-group">
+        <label>Firm / Trade Name</label>
+        <input type="text" id="in-company" />
+      </div>
+      <div class="form-group">
+        <label>Proprietor Name</label>
+        <input type="text" id="in-prop" />
+      </div>
+      <div class="form-group">
+        <label>Hero Tagline</label>
+        <input type="text" id="in-tagline" />
+      </div>
+      <div class="form-group">
+        <label>Primary WhatsApp (digits with country code, e.g. 917019303908)</label>
+        <input type="text" id="in-wa1" />
+      </div>
+      <div class="form-group">
+        <label>Secondary WhatsApp (digits with country code, e.g. 918197492822)</label>
+        <input type="text" id="in-wa2" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="in-email" />
+      </div>
+      <div class="form-group">
+        <label>Business Address</label>
+        <input type="text" id="in-address" />
+      </div>
+
+      <hr style="margin: 1.4rem 0; border: 0; border-top: 1px solid #e2e8f0;" />
+      <h3 style="margin-bottom: 0.7rem;">Registrations &amp; Certificates (Add Later Anytime)</h3>
+      <div class="form-group">
+        <label>GSTIN</label>
+        <input type="text" id="in-gst" />
+      </div>
+      <div class="form-group">
+        <label>IEC Number (leave blank until issued)</label>
+        <input type="text" id="in-iec" />
+      </div>
+      <div class="form-group">
+        <label>Udyam Number (leave blank until added)</label>
+        <input type="text" id="in-udyam" />
+      </div>
+      <div class="form-group">
+        <label>APEDA / RCMC or FSSAI Note (optional)</label>
+        <input type="text" id="in-apeda" />
+      </div>
+
+      <hr style="margin: 1.4rem 0; border: 0; border-top: 1px solid #e2e8f0;" />
+      <h3 style="margin-bottom: 0.7rem;">Products &amp; Photos</h3>
+      <div id="owner-product-list"></div>
+      <div style="background: #f1f5f9; padding: 1rem; border-radius: 8px; margin-top: 0.8rem;">
+        <p style="font-weight: 600; margin-bottom: 0.5rem;">+ Add Product</p>
+        <input type="text" id="new-prod-name" placeholder="Name" style="width:100%; padding:0.55rem; margin-bottom:0.5rem; border:1px solid #cbd5e1; border-radius:6px;" />
+        <input type="text" id="new-prod-desc" placeholder="Description" style="width:100%; padding:0.55rem; margin-bottom:0.5rem; border:1px solid #cbd5e1; border-radius:6px;" />
+        <input type="text" id="new-prod-spec" placeholder="Specs / HS Code / Packing" style="width:100%; padding:0.55rem; margin-bottom:0.5rem; border:1px solid #cbd5e1; border-radius:6px;" />
+        <input type="text" id="new-prod-img" placeholder="Photo filename or URL (e.g. ./1000109888.jpg)" style="width:100%; padding:0.55rem; margin-bottom:0.5rem; border:1px solid #cbd5e1; border-radius:6px;" />
+        <button class="btn btn-primary" onclick="addProduct()" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Add Product</button>
+      </div>
+
+      <div style="margin-top: 1.8rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="saveSettings()">Save Changes</button>
+        <button class="btn btn-email" onclick="downloadUpdatedHTML()">Export Updated index.html</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+const DEFAULT_DATA = {
+      company: "F-WAL EXPORTS",
+      proprietor: "Nagaraj Hanamant Kovalli",
+      tagline: "Fresh Green Chilli Export by Air",
+      whatsapp1: "917019303908",
+      whatsapp2: "918197492822",
+      email: "fwalexports@gmail.com",
+      address: "94, Geeta Kattimani, Behind Power Station, Navanagar, Hungund, Bagalkote, Karnataka, India",
+      gst: "29QREPK8610M1ZX",
+      iec: "",
+      udyam: "",
+      apeda: "",
+      products: [
+        {
+          name: "Fresh Green Chilli (3.0 kg Mesh Pack)",
+          desc: "Weighed and packed in ventilated green mesh bags for air-cargo export inquiries.",
+          spec: "HS 07096010 | Verified 3.0 kg Pack | Air Freight",
+          img: "./1000109888.jpg"
+        },
+        {
+          name: "Fresh Green Chilli (Mesh Bag Lot)",
+          desc: "Close-up batch view of green mesh-packed chillies ready for grading and dispatch.",
+          spec: "HS 07096010 | Mesh Bags | Buyer Specs",
+          img: "./1000109887.jpg"
+        },
+        {
+          name: "Cold-Room Stacked Export Lots",
+          desc: "Tagged mesh lots stacked in cold storage prior to air-cargo consolidation.",
+          spec: "HS 07096010 | Cold-Room Holding | Export Ready",
+          img: "./1000111559.jpg"
+        }
+      ]
+    };
+const OWNER_PIN = "1234";
+let siteData;
+try { siteData = JSON.parse(localStorage.getItem("fwalExportSiteData")) || DEFAULT_DATA; }
+catch(e) { siteData = DEFAULT_DATA; }
+const $ = id => document.getElementById(id);
+function phone(n) { const d=String(n||"").replace(/\D/g,""); return d.length===10?"91"+d:d; }
+function renderSite() {
+  $("year").textContent=new Date().getFullYear();
+  document.title=siteData.company+" | "+siteData.tagline;
+  $("ui-company-name").textContent=siteData.company;
+  $("footer-company").textContent=siteData.company;
+  $("footer-prop").textContent=siteData.proprietor;
+  $("ui-tagline").textContent=siteData.tagline;
+  $("ui-address").textContent="Registered Address: "+siteData.address;
+  const msg=encodeURIComponent("Hello "+siteData.company+", I would like an air-freight quote for Fresh Green Chilli.");
+  for (const n of [1,2]) {
+    const num=phone(siteData["whatsapp"+n]);
+    const link="https://wa.me/"+num+"?text="+msg;
+    for(const prefix of ["nav","hero","contact"]) {
+      const a=$(prefix+"-wa"+n); a.href=link; a.rel="noopener noreferrer";
+    }
+    $("ui-wa"+n+"-display").textContent="+"+num;
+    $("hero-wa"+n).textContent=(n===2?"Alt WhatsApp":"WhatsApp")+" (+"+num+")";
+  }
+  const email="mailto:"+siteData.email+"?subject="+encodeURIComponent("Air Export RFQ - Fresh Green Chilli - "+siteData.company);
+  $("hero-email").href=email; $("contact-email").href=email;
+  $("ui-email-display").textContent=siteData.email;
+  const strip=$("ui-trust-strip"); strip.replaceChildren();
+  for(const s of [siteData.gst&&"GSTIN: "+siteData.gst,siteData.iec&&"IEC: "+siteData.iec,siteData.udyam&&"Udyam: "+siteData.udyam,siteData.apeda,"Air Freight Ready"].filter(Boolean)){
+    const b=document.createElement("span"); b.className="badge"; b.textContent=s; strip.append(b);
+  }
+  const grid=$("ui-products-grid"); grid.replaceChildren();
+  for(const p of siteData.products || []) {
+    const card=document.createElement("div"); card.className="card";
+    const img=document.createElement("img"); img.className="card-img"; img.alt=p.name;
+    img.src=p.img||""; img.onerror=()=>{img.replaceWith(Object.assign(document.createElement("div"),{className:"card-img",textContent:"Photo unavailable"}));};
+    if(p.img) card.append(img);
+    const body=document.createElement("div"); body.className="card-body";
+    const details=document.createElement("div");
+    for(const [tag,value,cls] of [["h3",p.name,""],["p",p.desc,""],["div",p.spec,"spec"]]){
+      const el=document.createElement(tag); el.textContent=value||""; el.className=cls; details.append(el);
+    }
+    const a=document.createElement("a"); a.className="btn btn-wa"; a.style.justifyContent="center";
+    a.textContent="Inquire on WhatsApp"; a.target="_blank"; a.rel="noopener noreferrer";
+    a.href="https://wa.me/"+phone(siteData.whatsapp1)+"?text="+encodeURIComponent("Hello "+siteData.company+", please share air-freight pricing & specs for: "+p.name);
+    body.append(details,a); card.append(body); grid.append(card);
+  }
+}
+function openOwnerLogin(){
+  if(prompt("Enter Owner PIN:")!==OWNER_PIN) return;
+  for(const k of ["company","prop","tagline","wa1","wa2","email","address","gst","iec","udyam","apeda"]){
+    const map={prop:"proprietor",wa1:"whatsapp1",wa2:"whatsapp2"};
+    $("in-"+k).value=siteData[map[k]||k]||"";
+  }
+  renderOwnerProducts(); $("ownerModal").style.display="block";
+}
+function closeOwnerModal(){ $("ownerModal").style.display="none"; }
+function renderOwnerProducts(){
+  const list=$("owner-product-list"); list.replaceChildren();
+  siteData.products.forEach((p,i)=>{
+    const row=document.createElement("div"); row.className="owner-product-item";
+    const name=document.createElement("span"); name.textContent=p.name;
+    const btn=document.createElement("button"); btn.className="btn btn-danger"; btn.textContent="Delete"; btn.onclick=()=>deleteProduct(i);
+    row.append(name,btn); list.append(row);
+  });
+}
+function addProduct(){
+  const name=$("new-prod-name").value.trim(); if(!name) return alert("Enter a product name.");
+  siteData.products.push({name,desc:$("new-prod-desc").value.trim(),spec:$("new-prod-spec").value.trim(),img:$("new-prod-img").value.trim()});
+  for(const k of ["name","desc","spec","img"]) $("new-prod-"+k).value="";
+  renderOwnerProducts();
+}
+function deleteProduct(i){ siteData.products.splice(i,1); renderOwnerProducts(); }
+function saveSettings(){
+  const map={prop:"proprietor",wa1:"whatsapp1",wa2:"whatsapp2"};
+  for(const k of ["company","prop","tagline","wa1","wa2","email","address","gst","iec","udyam","apeda"]) siteData[map[k]||k]=$("in-"+k).value.trim();
+  try{localStorage.setItem("fwalExportSiteData",JSON.stringify(siteData));}catch(e){}
+  renderSite(); alert("Saved in this browser only.");
+}
+function downloadUpdatedHTML(){
+  saveSettings();
+  const clone=document.documentElement.cloneNode(true);
+  const s=clone.querySelector("script");
+  s.textContent=s.textContent.replace(/const DEFAULT_DATA = [\s\S]*?;\nconst OWNER_PIN/, "const DEFAULT_DATA = "+JSON.stringify(siteData).replace(/</g,"\\u003c")+";\nconst OWNER_PIN");
+  clone.querySelector("#ownerModal").style.display="none";
+  const url=URL.createObjectURL(new Blob(["<!DOCTYPE html>\n"+clone.outerHTML],{type:"text/html"}));
+  const a=document.createElement("a"); a.href=url; a.download="index.html"; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+renderSite();
+
+</script>
+</body>
+</html>
